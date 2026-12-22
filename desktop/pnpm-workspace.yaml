@@ -14,6 +14,9 @@ catalog:
 
 overrides:
     vite: "catalog:"
+    # electron-builder still asks for vulnerable majors: CVE fixes only exist in these ones
+    plist: ^5.0.1
+    tar: ^8.0.2
 
 peerDependencyRules:
     allowAny:
