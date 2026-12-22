@@ -42,7 +42,10 @@ jobs:
             - name: Tests
               run: pnpm test
 
+            # electron-vite starts Electron to compile the bytecode; its Chromium sandbox cannot start on the Ubuntu runners.
             - name: Build
+              env:
+                  ELECTRON_DISABLE_SANDBOX: "1"
               run: pnpm build
 
     cve:
